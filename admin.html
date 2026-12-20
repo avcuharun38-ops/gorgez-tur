@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici (Admin) Paneli | Görgez Tur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <!-- ADMIN ÜST BAR -->
+  <nav class="navbar navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand text-white" href="admin.html"><i class="bi bi-speedometer2 text-warning me-2"></i>GörgezTur <span class="text-warning">Admin Paneli</span></a>
+      <div class="d-flex gap-2">
+        <a href="biletlerim.html" class="btn btn-outline-warning btn-sm"><i class="bi bi-ticket-perforated me-1"></i>Biletlerim</a>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Ön Yüze (Siteye) Dön</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row g-4">
+      
+<!-- 1. DUYURU YÖNETİMİ (BAŞLIK, İÇERİK, PDF, WORD, RESİM EKLEME) -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h4 class="fw-bold mb-3"><i class="bi bi-megaphone-fill text-warning me-2"></i>Yeni Duyuru / Kampanya Ekle</h4>
+          <p class="small text-muted">Ön yüzdeki duyurular alanına başlık, içerik ve çoklu dosya (PDF, Word, Görsel) ekleme ekranı.</p>
+          
+<form onsubmit="duyuruEkle(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Duyuru Başlığı</label>
+              <input type="text" id="duyuruBaslik" class="form-control" required placeholder="Örn: Bahar Dönemi Sapanca Gölü Bisiklet Turu">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Kategori Etiketi</label>
+              <select id="duyuruKategori" class="form-select">
+                <option value="Kampanya">Kampanya</option>
+                <option value="Yeni Rota">Yeni Rota</option>
+                <option value="Bilgilendirme">Bilgilendirme</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Duyuru İçeriği</label>
+              <textarea id="duyuruIcerik" class="form-control" rows="3" required placeholder="Duyuru detay metnini giriniz..."></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Ek Dosyalar (PDF, Word Belgesi, Resim)</label>
+              <input type="file" id="duyuruDosya" class="form-control" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple>
+              <div class="form-text">Desteklenen formatlar: .pdf, .doc, .docx, .png, .jpg</div>
+            </div>
+            <button type="submit" class="btn btn-accent w-100"><i class="bi bi-plus-circle me-1"></i>Duyuruyu Yayınla</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 2. YENİ TUR / HİZMET EKLEME -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h4 class="fw-bold mb-3"><i class="bi bi-compass-fill text-primary me-2"></i>Yeni Tur Paketi Ekle</h4>
+          <p class="small text-muted">Ana sayfa slider ve "Turlarımız" bölümüne yeni tur içeriği giriş ekranı.</p>
+          
+<form onsubmit="turEkle(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Tur Adı</label>
+              <input type="text" id="turAdi" class="form-control" required placeholder="Örn: Ballıkayalar Kanyonu Tırmanış & Kamp">
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Kişi Başı Ücret (₺)</label>
+                <input type="number" id="turUcreti" class="form-control" required placeholder="1300">
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Tur Kategorisi</label>
+                <select id="turKat" class="form-select">
+                  <option>Doğa & Yayla Turları</option>
+                  <option>Kartepe Kış Turları</option>
+                  <option>Kandıra Sahil Turları</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Tur Açıklaması & Program</label>
+              <textarea id="turProg" class="form-control" rows="3" required placeholder="Tur güzergahı ve dahil olan hizmetler..."></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Tur Kapak Görseli</label>
+              <input type="file" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-save me-1"></i>Turu Sisteme Kaydet</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 3. CANLI İÇERİK YÖNETİM TABLOSU (SIMÜLASYON) -->
+      <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-table text-success me-2"></i>Yayındaki Duyurular & Ekli Dosyalar Listesi</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle small">
+              <thead class="table-dark">
+                <tr>
+                  <th>Tarih</th>
+                  <th>Kategori</th>
+                  <th>Başlık</th>
+                  <th>Ekli Dosya Tipi</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="adminDuyuruTablo">
+                <tr>
+                  <td>05.12.2026</td>
+                  <td><span class="badge bg-danger">Kampanya</span></td>
+                  <td>KOÜ Öğrencilerine Özel %25 Kış İndirimi!</td>
+                  <td><i class="bi bi-file-earmark-pdf text-danger me-1"></i>PDF Belgesi</td>
+                  <td><button class="btn btn-outline-danger btn-sm" onclick="this.closest('tr').remove()">Sil</button></td>
+                </tr>
+                <tr>
+                  <td>24.11.2026</td>
+                  <td><span class="badge bg-success">Bilgilendirme</span></td>
+                  <td>2026-2027 Kış Sezonu Tur Kataloğumuz Yayında</td>
+                  <td><i class="bi bi-file-earmark-word text-primary me-1"></i>Word (.docx)</td>
+                  <td><button class="btn btn-outline-danger btn-sm" onclick="this.closest('tr').remove()">Sil</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function duyuruEkle(e) {
+      e.preventDefault();
+      const baslik = document.getElementById("duyuruBaslik").value;
+      const kat = document.getElementById("duyuruKategori").value;
+      const dosyaInput = document.getElementById("duyuruDosya");
+      const dosyaAdi = dosyaInput.files.length > 0 ? dosyaInput.files[0].name : "Görsel / Ek Yok";
+      
+      const tablo = document.getElementById("adminDuyuruTablo");
+      const satir = document.createElement("tr");
+      satir.innerHTML = `
+        <td>06.12.2026</td>
+        <td><span class="badge bg-warning text-dark">${kat}</span></td>
+        <td>${baslik}</td>
+        <td><i class="bi bi-paperclip me-1"></i>${dosyaAdi}</td>
+        <td><button class="btn btn-outline-danger btn-sm" onclick="this.closest('tr').remove()">Sil</button></td>
+      `;
+      tablo.prepend(satir);
+      alert("Duyuru ve ekli dosyalar yönetim paneline başarıyla eklendi!");
+      e.target.reset();
+    }
+
+    function turEkle(e) {
+      e.preventDefault();
+      const ad = document.getElementById("turAdi").value;
+      const ucret = document.getElementById("turUcreti").value;
+      alert(`"${ad}" (${ucret} ₺) adlı yeni tur paketi sisteme kaydedildi!`);
+      e.target.reset();
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

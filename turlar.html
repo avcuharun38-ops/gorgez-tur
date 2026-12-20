@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turlarımız | Görgez Tur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .mood-btn.active {
+      background-color: var(--accent-color, #ff6b35) !important;
+      color: #fff !important;
+      border-color: var(--accent-color, #ff6b35) !important;
+    }
+    .route-highlight {
+      outline: 3px solid var(--accent-color, #ff6b35);
+      box-shadow: 0 12px 28px rgba(255, 107, 53, 0.25) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SABİT HEADER -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-compass me-2 text-warning"></i>Görgez<span>Tur</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Turlarımız</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="turlar.html#doga">Doğa & Yayla Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#kis">Kartepe Kış & Kayak Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#deniz">Kandıra & Karadeniz Sahil Turları</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold" href="turlar.html">Tüm Turları Gör</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Birimlerimiz</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="birimlerimiz.html#rehberlik">Profesyonel Rehberlik Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#ulasim">VIP Ulaşım & Transfer Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#konaklama">Konaklama & Organizasyon Birimi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="istatistikler.html">Sayılarla Biz</a></li>
+          <li class="nav-item"><a class="nav-link" href="biletlerim.html"><i class="bi bi-ticket-perforated me-1"></i>Biletlerim</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent btn-sm text-white" href="admin.html"><i class="bi bi-gear-fill me-1"></i>Admin Paneli</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SAYFA ÜST BAŞLIK -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="fw-bold">Kocaeli Tur Paketlerimiz</h1>
+      <p class="lead mb-0">Dört mevsim boyunca düzenlenen günübirlik ve konaklamalı rotalarımız.</p>
+    </div>
+  </div>
+
+  <!-- KOCAELİ "RUH HALİNE GÖRE ROTA" SEÇİCİ -->
+  <section class="py-2">
+    <div class="container">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-light">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <span class="badge bg-warning text-dark mb-1"><i class="bi bi-stars me-1"></i>Akıllı Rota Önerisi</span>
+            <h5 class="fw-bold mb-1">Bugün Ruh Halin Hangisine Yakın?</h5>
+            <p id="ruhHaliAciklama" class="text-muted small mb-0">Bir ruh hali seçerek sana en uygun Kocaeli rotasını filtreleyebilir veya öne çıkarabilirsin.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 mood-btn active" onclick="rotaSec('hepsi', this)">
+              <i class="bi bi-grid-fill me-1"></i>Tümü
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 mood-btn" onclick="rotaSec('kar', this)">
+              <i class="bi bi-snow2 me-1"></i>Kar & Adrenalin
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 mood-btn" onclick="rotaSec('orman', this)">
+              <i class="bi bi-tree-fill me-1"></i>Orman & Sessizlik
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 mood-btn" onclick="rotaSec('sahil', this)">
+              <i class="bi bi-water me-1"></i>Sahil & Gün Batımı
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORİ 1: DOĞA & YAYLA -->
+  <section id="doga" class="py-4">
+    <div class="container">
+      <h3 class="fw-bold border-start border-4 border-success ps-3 mb-4">Doğa & Yayla Turları</h3>
+      <div class="row g-4">
+        <div class="col-md-6 rota-sutun" data-mood="orman">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.150 ₺</span>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Maşukiye Ormanya">
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-speedometer2 me-1"></i>Kolay</span>
+                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-clock me-1"></i>Günübirlik • 10 Saat</span>
+                <span class="badge bg-info-subtle text-dark border border-info-subtle"><i class="bi bi-cloud-sun me-1"></i>8°C • Parçalı Bulutlu</span>
+              </div>
+              <h5 class="card-title fw-bold">Maşukiye & Ormanya Doğal Yaşam Parkı Turu</h5>
+              <p class="card-text text-muted small">Serpme köy kahvaltısı, Hobbit Evleri, Cam Teras ve ATV safari seçenekleriyle dolu dolu bir gün.</p>
+              <a href="tur-detay.html?tur=masukiye" class="btn btn-accent btn-sm">Programı ve Ücreti Gör</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 rota-sutun" data-mood="orman">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">950 ₺</span>
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Yuvacık Aytepe">
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-warning-subtle text-dark border border-warning-subtle"><i class="bi bi-speedometer2 me-1"></i>Orta (8 km)</span>
+                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-clock me-1"></i>Günübirlik • 9.5 Saat</span>
+                <span class="badge bg-info-subtle text-dark border border-info-subtle"><i class="bi bi-cloud-sun me-1"></i>6°C • Serin & Ormanlık</span>
+              </div>
+              <h5 class="card-title fw-bold">Yuvacık Barajı & Aytepe Trekking Rotası</h5>
+              <p class="card-text text-muted small">Başiskele'nin oksijen deposu yaylalarında profesyonel rehber eşliğinde doğa yürüyüşü ve göl manzarası.</p>
+              <a href="tur-detay.html?tur=yuvacik" class="btn btn-accent btn-sm">Programı ve Ücreti Gör</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORİ 2: KARTEPE KIŞ -->
+  <section id="kis" class="py-5 bg-light mt-4">
+    <div class="container">
+      <h3 class="fw-bold border-start border-4 border-warning ps-3 mb-4">Kartepe Kış & Kayak Turları</h3>
+      <div class="row g-4">
+        <div class="col-md-6 rota-sutun" data-mood="kar">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.450 ₺</span>
+            <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kartepe Kayak">
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-warning-subtle text-dark border border-warning-subtle"><i class="bi bi-speedometer2 me-1"></i>Orta</span>
+                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-clock me-1"></i>Günübirlik • 10.5 Saat</span>
+                <span class="badge bg-info-subtle text-dark border border-info-subtle"><i class="bi bi-snow me-1"></i>-2°C • Karlı & Açık</span>
+              </div>
+              <h5 class="card-title fw-bold">Kartepe Zirve Kayak & Kızak Turu</h5>
+              <p class="card-text text-muted small">Ulaşım, sucuk-ekmek öğle yemeği ve anlaşmalı tesislerde %30 kayak ekipmanı indirimi dahil.</p>
+              <a href="tur-detay.html?tur=kartepe" class="btn btn-accent btn-sm">Programı ve Ücreti Gör</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORİ 3: KANDIRA SAHİL -->
+  <section id="deniz" class="py-5">
+    <div class="container">
+      <h3 class="fw-bold border-start border-4 border-info ps-3 mb-4">Kandıra & Karadeniz Sahil Turları</h3>
+      <div class="row g-4">
+        <div class="col-md-6 rota-sutun" data-mood="sahil">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.250 ₺</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kerpe Kefken">
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-speedometer2 me-1"></i>Kolay</span>
+                <span class="badge bg-secondary-subtle text-dark border"><i class="bi bi-clock me-1"></i>Günübirlik • 10 Saat</span>
+                <span class="badge bg-info-subtle text-dark border border-info-subtle"><i class="bi bi-wind me-1"></i>10°C • Hafif Sahil Esintisi</span>
+              </div>
+              <h5 class="card-title fw-bold">Kerpe, Kefken & Pembe Kayalar Turu</h5>
+              <p class="card-text text-muted small">Kartal Kayaları, Pembe Kayalar gün batımı izleme ve Cebeci Mavi Bayraklı plaj gezisi.</p>
+              <a href="tur-detay.html?tur=kerpe" class="btn btn-accent btn-sm">Programı ve Ücreti Gör</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SABİT FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="bi bi-compass me-2 text-warning"></i>Görgez Tur</h5>
+          <p class="small">Kocaeli'nin eşsiz doğasını, yaylalarını ve sahillerini profesyonel rehberlik ve güvenli ulaşım ayrıcalığıyla keşfetmeniz için çalışıyoruz.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h5>Hızlı Erişim</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li class="mb-2"><a href="misyon-vizyon.html">Misyon & Vizyon</a></li>
+            <li class="mb-2"><a href="turlar.html">Tüm Turlarımız</a></li>
+            <li class="mb-2"><a href="biletlerim.html">Biletlerim & Geçmiş Ziyaretler</a></li>
+            <li class="mb-2"><a href="istatistikler.html">Sayılarla Görgez Tur</a></li>
+            <li class="mb-2"><a href="iletisim.html">İletişim & Şikayet/Öneri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>İletişim Bilgileri</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Ömerağa Mah. Cumhuriyet Cad. No:42 İzmit / Kocaeli</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>0 (262) 321 41 41</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@gorgeztur.com.tr</li>
+            <li class="mb-2"><i class="bi bi-globe text-warning me-2"></i>www.gorgeztur.com.tr</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <p class="mb-0">© 2026 Görgez Turizm Seyahat Acentası. Tüm Hakları Saklıdır.</p>
+        <p class="mb-0 text-warning">Tasarım & Geliştirme: Harun Avcu (241307073) - KOÜ BSM</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ruhHaliMesajlari = {
+      hepsi: "Tüm Kocaeli turlarımız listeleniyor. Dört mevsim farklı deneyimlerle yola çıkmaya hazırız.",
+      kar: "Kar & Adrenalin modundasın! Kartepe zirvesinde kayak, kızak ve dağ havası seni bekliyor.",
+      orman: "Orman & Sessizlik modundasın! Maşukiye şelaleleri, Ormanya ve Yuvacık yaylalarıyla doğaya karış.",
+      sahil: "Sahil & Gün Batımı modundasın! Kerpe, Kefken ve Pembe Kayalar'da Karadeniz esintisini yakala."
+    };
+
+    function rotaSec(mod, butonEl) {
+      document.querySelectorAll(".mood-btn").forEach(btn => btn.classList.remove("active"));
+      if (butonEl) butonEl.classList.add("active");
+
+      document.getElementById("ruhHaliAciklama").innerText = ruhHaliMesajlari[mod] || ruhHaliMesajlari.hepsi;
+
+      document.querySelectorAll(".rota-sutun").forEach(sutun => {
+        const kart = sutun.querySelector(".tour-card");
+        kart.classList.remove("route-highlight");
+
+        if (mod === "hepsi") {
+          sutun.classList.remove("d-none");
+        } else if (sutun.dataset.mood === mod) {
+          sutun.classList.remove("d-none");
+          kart.classList.add("route-highlight");
+        } else {
+          sutun.classList.add("d-none");
+        }
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

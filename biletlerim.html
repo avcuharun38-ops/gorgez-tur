@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biletlerim & Geçmiş Ziyaretlerim | Görgez Tur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ticket-card {
+      border-left: 5px solid var(--accent-color, #ff6b35);
+      transition: transform 0.2s ease;
+    }
+    .ticket-card:hover {
+      transform: translateY(-3px);
+    }
+    .ticket-past {
+      border-left-color: #6c757d;
+      opacity: 0.92;
+    }
+    .pnr-box {
+      font-family: monospace;
+      letter-spacing: 1px;
+      background: rgba(255, 107, 53, 0.12);
+      color: var(--accent-color, #ff6b35);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SABİT HEADER -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-compass me-2 text-warning"></i>Görgez<span>Tur</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Turlarımız</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="turlar.html#doga">Doğa & Yayla Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#kis">Kartepe Kış & Kayak Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#deniz">Kandıra & Karadeniz Sahil Turları</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold" href="turlar.html">Tüm Turları Gör</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Birimlerimiz</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="birimlerimiz.html#rehberlik">Profesyonel Rehberlik Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#ulasim">VIP Ulaşım & Transfer Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#konaklama">Konaklama & Organizasyon Birimi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="istatistikler.html">Sayılarla Biz</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="biletlerim.html"><i class="bi bi-ticket-perforated me-1"></i>Biletlerim</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent btn-sm text-white" href="admin.html"><i class="bi bi-gear-fill me-1"></i>Admin Paneli</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SAYFA ÜST BAŞLIK -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="fw-bold"><i class="bi bi-ticket-detailed me-2"></i>Biletlerim & Geçmiş Ziyaretlerim</h1>
+      <p class="lead mb-0">Aktif tur rezervasyonlarınızı, PNR kodlarınızı ve tamamladığınız Kocaeli rotalarını takip edin.</p>
+    </div>
+  </div>
+
+  <!-- BİLET SORGULAMA VE SEKMELER -->
+  <section class="py-3">
+    <div class="container">
+      
+      <!-- PNR / İsim ile Hızlı Bilet Arama -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-light">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <h6 class="fw-bold mb-1"><i class="bi bi-search text-warning me-2"></i>Bilet & PNR Sorgula</h6>
+            <p class="small text-muted mb-0">PNR kodu veya katılımcı adıyla biletlerinizi filtreleyin.</p>
+          </div>
+          <div class="col-md-7">
+            <div class="input-group">
+              <input type="text" id="biletAramaInput" class="form-control" placeholder="Örn: GRZ-2026 veya Kartepe..." onkeyup="biletleriFiltrele()">
+              <button class="btn btn-accent" type="button" onclick="biletleriFiltrele()">Sorgula</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sekmeler (Yaklaşan Biletler / Geçmiş Ziyaretler) -->
+      <ul class="nav nav-pills mb-4 gap-2" id="biletTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active rounded-pill px-4 fw-semibold" id="aktif-tab" data-bs-toggle="pill" data-bs-target="#aktif-biletler" type="button">
+            <i class="bi bi-calendar-check me-1"></i>Yaklaşan Biletlerim (<span id="aktifSayi">0</span>)
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link rounded-pill px-4 fw-semibold" id="gecmis-tab" data-bs-toggle="pill" data-bs-target="#gecmis-biletler" type="button">
+            <i class="bi bi-clock-history me-1"></i>Geçmiş Ziyaretlerim (<span id="gecmisSayi">0</span>)
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="biletTabsContent">
+        <!-- 1. YAKLAŞAN BİLETLER -->
+        <div class="tab-pane fade show active" id="aktif-biletler" role="tabpanel">
+          <div id="aktifListe" class="row g-4"></div>
+        </div>
+
+        <!-- 2. GEÇMİŞ ZİYARETLER -->
+        <div class="tab-pane fade" id="gecmis-biletler" role="tabpanel">
+          <div id="gecmisListe" class="row g-4"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- E-BİLET DETAY MODALI -->
+  <div class="modal fade" id="eBiletModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-dark text-white rounded-top-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-qr-code-scan text-warning me-2"></i>Dijital E-Bilet Kartı</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="eBiletIcerik"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+          <button type="button" class="btn btn-accent btn-sm" onclick="window.print()"><i class="bi bi-printer me-1"></i>Bileti Yazdır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SABİT FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="bi bi-compass me-2 text-warning"></i>Görgez Tur</h5>
+          <p class="small">Kocaeli'nin eşsiz doğasını, yaylalarını ve sahillerini profesyonel rehberlik ve güvenli ulaşım ayrıcalığıyla keşfetmeniz için çalışıyoruz.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h5>Hızlı Erişim</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li class="mb-2"><a href="misyon-vizyon.html">Misyon & Vizyon</a></li>
+            <li class="mb-2"><a href="turlar.html">Tüm Turlarımız</a></li>
+            <li class="mb-2"><a href="biletlerim.html">Biletlerim & Geçmiş Ziyaretler</a></li>
+            <li class="mb-2"><a href="iletisim.html">İletişim & Şikayet/Öneri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>İletişim Bilgileri</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Ömerağa Mah. Cumhuriyet Cad. No:42 İzmit / Kocaeli</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>0 (262) 321 41 41</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@gorgeztur.com.tr</li>
+            <li class="mb-2"><i class="bi bi-globe text-warning me-2"></i>www.gorgeztur.com.tr</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <p class="mb-0">© 2026 Görgez Turizm Seyahat Acentası. Tüm Hakları Saklıdır.</p>
+        <p class="mb-0 text-warning">Tasarım & Geliştirme: Harun Avcu (241307073) - KOÜ BSM</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_BILETLER = "gorgez_biletler_v1";
+
+    const varsayilanBiletler = [
+      {
+        pnr: "GRZ-2026-8412",
+        turAdi: "Kartepe Zirve & Kayak Turu",
+        tarih: "2026-12-20",
+        kalkis: "08:20 - Umuttepe Kampüs B Kapısı",
+        yolcu: "Harun Avcu",
+        kisi: 2,
+        tutar: "2.175 ₺",
+        ogrenci: true,
+        durum: "aktif"
+      },
+      {
+        pnr: "GRZ-2026-5190",
+        turAdi: "Maşukiye & Ormanya Doğal Yaşam Parkı Turu",
+        tarih: "2026-10-18",
+        kalkis: "08:30 - İzmit Merkez Perşembe Pazarı",
+        yolcu: "Harun Avcu",
+        kisi: 1,
+        tutar: "863 ₺",
+        ogrenci: true,
+        durum: "tamamlandi"
+      },
+      {
+        pnr: "GRZ-2026-3044",
+        turAdi: "Kerpe, Kefken & Pembe Kayalar Turu",
+        tarih: "2026-08-09",
+        kalkis: "09:00 - İzmit Merkez",
+        yolcu: "Harun Avcu",
+        kisi: 3,
+        tutar: "3.750 ₺",
+        ogrenci: false,
+        durum: "tamamlandi"
+      }
+    ];
+
+    function bugunISO() {
+      const simdi = new Date();
+      const yil = simdi.getFullYear();
+      const ay = String(simdi.getMonth() + 1).padStart(2, "0");
+      const gun = String(simdi.getDate()).padStart(2, "0");
+      return `${yil}-${ay}-${gun}`;
+    }
+
+    function yaklasanBiletMi(bilet) {
+      if (bilet.durum === "tamamlandi") return false;
+      if (!bilet.tarih) return bilet.durum === "aktif";
+      return bilet.tarih >= bugunISO();
+    }
+
+    function biletleriGetir() {
+      const kayitli = localStorage.getItem(STORAGE_BILETLER);
+      if (!kayitli) {
+        localStorage.setItem(STORAGE_BILETLER, JSON.stringify(varsayilanBiletler));
+        return varsayilanBiletler;
+      }
+      try {
+        const parsed = JSON.parse(kayitli);
+        return Array.isArray(parsed) ? parsed : varsayilanBiletler;
+      } catch (e) {
+        return varsayilanBiletler;
+      }
+    }
+
+    function tarihFormatla(isoTarih) {
+      if (!isoTarih) return "-";
+      const parcalar = isoTarih.split("-");
+      if (parcalar.length !== 3) return isoTarih;
+      return `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
+    }
+
+    function biletleriCiz(filtreMetni = "") {
+      const tumBiletler = biletleriGetir();
+      const aranan = filtreMetni.trim().toLowerCase();
+
+      const filtrelenen = tumBiletler.filter(b =>
+        (b.pnr || "").toLowerCase().includes(aranan) ||
+        (b.turAdi || "").toLowerCase().includes(aranan) ||
+        (b.yolcu || "").toLowerCase().includes(aranan)
+      );
+
+      const aktifler = filtrelenen.filter(b => yaklasanBiletMi(b));
+      const gecmisler = filtrelenen.filter(b => !yaklasanBiletMi(b));
+
+      document.getElementById("aktifSayi").innerText = aktifler.length;
+      document.getElementById("gecmisSayi").innerText = gecmisler.length;
+
+      const aktifKutu = document.getElementById("aktifListe");
+      const gecmisKutu = document.getElementById("gecmisListe");
+
+      aktifKutu.innerHTML = aktifler.length === 0
+        ? `<div class="col-12"><div class="alert alert-light border text-center py-4">Gelecek tarihli aktif biletiniz bulunmuyor. <a href="turlar.html" class="fw-bold">Hemen yeni bir tur seçin!</a></div></div>`
+        : aktifler.map(b => biletKartiHTML(b, true)).join("");
+
+      gecmisKutu.innerHTML = gecmisler.length === 0
+        ? `<div class="col-12"><div class="alert alert-light border text-center py-4">Eşleşen geçmiş ziyaret kaydı bulunamadı.</div></div>`
+        : gecmisler.map(b => biletKartiHTML(b, false)).join("");
+    }
+
+    function biletKartiHTML(b, aktifMi) {
+      const durumRozet = aktifMi
+        ? `<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Gelecek Tur • Onaylı</span>`
+        : `<span class="badge bg-secondary"><i class="bi bi-flag-fill me-1"></i>Ziyaret Tamamlandı</span>`;
+
+      const ogrenciRozet = b.ogrenci
+        ? `<span class="badge bg-warning text-dark ms-1">KOÜ %25 İndirimli</span>`
+        : "";
+
+      const islemButonlari = aktifMi
+        ? `<button class="btn btn-accent btn-sm" onclick="eBiletGoster('${b.pnr}')"><i class="bi bi-qr-code me-1"></i>E-Bilet Kartı</button>
+           <button class="btn btn-outline-danger btn-sm" onclick="biletIptal('${b.pnr}')">İptal Et</button>`
+        : `<button class="btn btn-outline-secondary btn-sm" onclick="eBiletGoster('${b.pnr}')"><i class="bi bi-receipt me-1"></i>Ziyaret Özeti</button>
+           <a href="turlar.html" class="btn btn-outline-warning btn-sm">Tekrar Planla</a>`;
+
+      return `
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-4 h-100 ticket-card ${aktifMi ? "" : "ticket-past"}">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="pnr-box">${b.pnr}</span>
+              <div>${durumRozet}${ogrenciRozet}</div>
+            </div>
+            <h5 class="fw-bold mb-2">${b.turAdi}</h5>
+            <ul class="list-unstyled small text-muted mb-3">
+              <li class="mb-1"><i class="bi bi-calendar-event text-warning me-2"></i><strong>Tur Tarihi:</strong> ${tarihFormatla(b.tarih)}</li>
+              <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i><strong>Biniş Noktası:</strong> ${b.kalkis}</li>
+              <li class="mb-1"><i class="bi bi-person-badge text-warning me-2"></i><strong>Katılımcı:</strong> ${b.yolcu} (${b.kisi} Kişi)</li>
+              <li><i class="bi bi-wallet2 text-warning me-2"></i><strong>Toplam Tutar:</strong> <span class="fw-bold text-dark">${b.tutar}</span></li>
+            </ul>
+            <div class="d-flex gap-2 mt-auto pt-2 border-top">
+              ${islemButonlari}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function eBiletGoster(pnr) {
+      const bilet = biletleriGetir().find(b => b.pnr === pnr);
+      if (!bilet) return;
+
+      document.getElementById("eBiletIcerik").innerHTML = `
+        <div class="text-center border-bottom pb-3 mb-3">
+          <span class="badge bg-warning text-dark mb-2">GÖRGEZ TURİZM E-BİLET</span>
+          <h5 class="fw-bold mb-1">${bilet.turAdi}</h5>
+          <div class="pnr-box d-inline-block mt-1">PNR: ${bilet.pnr}</div>
+        </div>
+        <div class="row g-2 small mb-3">
+          <div class="col-6 text-muted">Yolcu Adı:</div>
+          <div class="col-6 fw-bold text-end">${bilet.yolcu}</div>
+          <div class="col-6 text-muted">Tur Tarihi:</div>
+          <div class="col-6 fw-bold text-end">${tarihFormatla(bilet.tarih)}</div>
+          <div class="col-6 text-muted">Kalkış Noktası:</div>
+          <div class="col-6 fw-bold text-end">${bilet.kalkis}</div>
+          <div class="col-6 text-muted">Kişi Sayısı:</div>
+          <div class="col-6 fw-bold text-end">${bilet.kisi} Kişi</div>
+          <div class="col-6 text-muted">Ödenen Tutar:</div>
+          <div class="col-6 fw-bold text-end text-warning">${bilet.tutar}</div>
+        </div>
+        <div class="p-3 bg-light rounded-3 text-center">
+          <i class="bi bi-qr-code display-4 text-dark"></i>
+          <div class="small text-muted mt-1">Araç binişinde bu PNR kodunu rehberimize göstermeniz yeterlidir.</div>
+        </div>
+      `;
+
+      new bootstrap.Modal(document.getElementById("eBiletModal")).show();
+    }
+
+    function biletIptal(pnr) {
+      if (!confirm(`${pnr} kodlu bilet rezervasyonunuzu iptal etmek istediğinize emin misiniz?`)) return;
+      const guncel = biletleriGetir().filter(b => b.pnr !== pnr);
+      localStorage.setItem(STORAGE_BILETLER, JSON.stringify(guncel));
+      biletleriCiz(document.getElementById("biletAramaInput").value);
+    }
+
+    function biletleriFiltrele() {
+      biletleriCiz(document.getElementById("biletAramaInput").value);
+    }
+
+    biletleriCiz();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

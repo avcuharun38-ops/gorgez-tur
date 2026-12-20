@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tur Detayı | Görgez Tur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .timeline-box {
+      border-left: 3px solid var(--accent-color, #ff6b35);
+      padding-left: 20px;
+      margin-left: 8px;
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--accent-color, #ff6b35);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--accent-color, #ff6b35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SABİT HEADER -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-compass me-2 text-warning"></i>Görgez<span>Tur</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Turlarımız</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="turlar.html#doga">Doğa & Yayla Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#kis">Kartepe Kış & Kayak Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#deniz">Kandıra & Karadeniz Sahil Turları</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold" href="turlar.html">Tüm Turları Gör</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Birimlerimiz</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="birimlerimiz.html#rehberlik">Profesyonel Rehberlik Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#ulasim">VIP Ulaşım & Transfer Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#konaklama">Konaklama & Organizasyon Birimi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="istatistikler.html">Sayılarla Biz</a></li>
+          <li class="nav-item"><a class="nav-link" href="biletlerim.html"><i class="bi bi-ticket-perforated me-1"></i>Biletlerim</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent btn-sm text-white" href="admin.html"><i class="bi bi-gear-fill me-1"></i>Admin Paneli</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TUR DETAY İÇERİĞİ -->
+  <section class="py-5">
+    <div class="container">
+      <a href="turlar.html" class="btn btn-outline-secondary btn-sm mb-4"><i class="bi bi-arrow-left me-1"></i>Tüm Turlara Dön</a>
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <img id="turResim" src="" class="img-fluid rounded-4 shadow w-100" style="max-height:430px; object-fit:cover;" alt="Tur Görseli">
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span id="turZorlukRozet" class="badge bg-secondary px-3 py-2"></span>
+            <span id="turSureRozet" class="badge bg-dark px-3 py-2"></span>
+            <span id="turHavaRozet" class="badge bg-info text-dark px-3 py-2"></span>
+          </div>
+          <h2 id="turBaslik" class="fw-bold mt-3"></h2>
+          <p id="turAciklama" class="text-muted lead"></p>
+
+          <!-- Rota Hava & Saha Durumu Kartı -->
+          <div class="card border-0 shadow-sm rounded-4 p-4 mt-4 bg-light">
+            <h6 class="fw-bold mb-3"><i class="bi bi-thermometer-half text-warning me-2"></i>Rota Hava Durumu & Saha Bilgisi</h6>
+            <div class="row g-3 small">
+              <div class="col-sm-4">
+                <div class="text-muted">Tahmini Sıcaklık</div>
+                <div id="havaSicaklik" class="fw-bold fs-6 mt-1"></div>
+              </div>
+              <div class="col-sm-4">
+                <div class="text-muted">Rakım & Rüzgar</div>
+                <div id="havaRakimRuzgar" class="fw-bold fs-6 mt-1"></div>
+              </div>
+              <div class="col-sm-4">
+                <div class="text-muted">Yol / Zemin Durumu</div>
+                <div id="havaYolDurumu" class="fw-bold fs-6 mt-1"></div>
+              </div>
+              <div class="col-12 pt-2 border-top">
+                <i class="bi bi-backpack2-fill text-warning me-2"></i>
+                <strong>Giyim & Hazırlık Notu:</strong> <span id="havaGiyimNotu" class="text-muted"></span>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="fw-bold mt-4">Tur Programı & Özellikleri</h5>
+          <ul id="turOzellikler" class="list-group list-group-flush mt-2"></ul>
+
+          <h5 class="fw-bold mt-4"><i class="bi bi-clock-history text-warning me-2"></i>Güzergah Zaman Çizelgesi</h5>
+          <div id="turZamanCizelgesi" class="timeline-box mt-3"></div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow rounded-4 p-4 sticky-top" style="top: 90px;">
+            <span class="badge bg-success w-50 mb-2">Kontenjan Müsait</span>
+            <div class="d-flex align-items-baseline gap-2">
+              <h3 id="turFiyat" class="fw-bold text-warning display-6 mb-0"></h3>
+              <span id="eskiFiyat" class="text-muted text-decoration-line-through fs-5 d-none"></span>
+            </div>
+            <p class="small text-muted mt-1">Kişi başı her şey dahil tur ücreti (KOÜ öğrencilerine %25 indirim uygulanır)</p>
+            <hr>
+
+            <form id="rezervasyonFormu" onsubmit="rezervasyonGonder(event)">
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Adınız Soyadınız</label>
+                <input type="text" id="yolcuAd" class="form-control" required placeholder="Örn: Ahmet Yılmaz">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Telefon Numaranız</label>
+                <input type="tel" id="yolcuTel" class="form-control" required placeholder="05XX XXX XX XX">
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Tur Tarihi</label>
+                  <input type="date" id="turTarih" class="form-control" required value="2026-12-27">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">Katılımcı Sayısı</label>
+                  <select id="kisiSayisi" class="form-select" onchange="fiyatHesapla()">
+                    <option value="1">1 Kişi</option>
+                    <option value="2">2 Kişi</option>
+                    <option value="3">3 Kişi</option>
+                    <option value="5">5 Kişi</option>
+                    <option value="10">10+ Grup (10 Kişi)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Biniş Noktası</label>
+                <select id="binisNoktasi" class="form-select">
+                  <option value="08:00 - İzmit Merkez Perşembe Pazarı">08:00 - İzmit Merkez Perşembe Pazarı</option>
+                  <option value="08:20 - Umuttepe Kampüs B Kapısı">08:20 - Umuttepe Kampüs B Kapısı</option>
+                  <option value="08:40 - Yahya Kaptan Otogar Karşısı">08:40 - Yahya Kaptan Otogar Karşısı</option>
+                </select>
+              </div>
+
+              <!-- KOÜ Öğrenci İndirim Hesaplayıcı -->
+              <div class="form-check form-switch bg-light p-3 rounded-3 mb-3 border">
+                <input class="form-check-input ms-0 me-2" type="checkbox" id="kouOgrenciCheck" onchange="fiyatHesapla()">
+                <label class="form-check-label fw-semibold small" for="kouOgrenciCheck">
+                  <i class="bi bi-mortarboard-fill text-warning me-1"></i>KOÜ Öğrencisiyim (%25 İndirim)
+                </label>
+                <div id="ogrenciNot" class="form-text small text-success d-none mt-1">
+                  Öğrenci kimliği / e-Devlet belgesi ile %25 indirim uygulandı!
+                </div>
+              </div>
+
+              <!-- Fiyat Özeti -->
+              <div class="p-3 rounded-3 mb-3" style="background-color: #1a252f; color: #fff;">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span>Birim Fiyat:</span>
+                  <span id="ozetBirimFiyat" class="fw-semibold"></span>
+                </div>
+                <div id="indirimSatiri" class="d-flex justify-content-between small text-warning mb-1 d-none">
+                  <span>KOÜ Öğrenci İndirimi (%25):</span>
+                  <span id="ozetIndirim">-0 ₺</span>
+                </div>
+                <hr class="border-secondary my-2">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">Toplam Tutar:</span>
+                  <span id="ozetToplamTutar" class="fw-bold fs-5 text-warning"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-accent w-100 py-2"><i class="bi bi-ticket-perforated-fill me-1"></i>Bileti Oluştur & Ayırt</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SABİT FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="bi bi-compass me-2 text-warning"></i>Görgez Tur</h5>
+          <p class="small">Kocaeli'nin eşsiz doğasını, yaylalarını ve sahillerini profesyonel rehberlik ve güvenli ulaşım ayrıcalığıyla keşfetmeniz için çalışıyoruz.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h5>Hızlı Erişim</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li class="mb-2"><a href="misyon-vizyon.html">Misyon & Vizyon</a></li>
+            <li class="mb-2"><a href="turlar.html">Tüm Turlarımız</a></li>
+            <li class="mb-2"><a href="biletlerim.html">Biletlerim & Geçmiş Ziyaretler</a></li>
+            <li class="mb-2"><a href="iletisim.html">İletişim & Şikayet/Öneri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>İletişim Bilgileri</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Ömerağa Mah. Cumhuriyet Cad. No:42 İzmit / Kocaeli</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>0 (262) 321 41 41</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@gorgeztur.com.tr</li>
+            <li class="mb-2"><i class="bi bi-globe text-warning me-2"></i>www.gorgeztur.com.tr</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <p class="mb-0">© 2026 Görgez Turizm Seyahat Acentası. Tüm Hakları Saklıdır.</p>
+        <p class="mb-0 text-warning">Tasarım & Geliştirme: Harun Avcu (241307073) - KOÜ BSM</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const turlar = {
+      kartepe: {
+        baslik: "Kartepe Zirve & Kayak Turu",
+        fiyat: "1.450 ₺",
+        zorluk: "Orta Seviye",
+        sure: "Günübirlik • 08:00 - 18:30",
+        havaKisa: "-2°C • Karlı & Açık",
+        hava: {
+          sicaklik: "-2°C (Hissedilen -5°C)",
+          rakimRuzgar: "1606 m • 14 km/sa KB",
+          yolDurumu: "Kar küreme açık, pistler uygun",
+          giyimNotu: "Su geçirmez mont/pantolon, kar botu, termal içlik, eldiven ve güneş gözlüğü önerilir."
+        },
+        resim: "https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=1200&q=80",
+        aciklama: "Samanlı Dağları'nın 1606 metre rakımlı zirvesinde unutulmaz bir kış deneyimi. Sapanca Gölü ve İzmit Körfezi manzarası eşliğinde kayak, snowboard ve kızak keyfi.",
+        ozellikler: [
+          "08:00 İzmit Merkez ve 08:20 Umuttepe Kampüs önünden VIP araçlarla hareket",
+          "Maşukiye'de sıcak çay molası ve kayak ekipmanı kiralama (%30 acenta indirimi)",
+          "Kartepe Kayak Merkezi'nde tam gün serbest zaman ve telesiyej imkanı",
+          "Öğle yemeği: Dağ başında sucuk-ekmek ve içecek ikramı (Ücrete dahil)",
+          "17:30 Dönüş yolculuğu ve başlangıç noktalarına bırakılış"
+        ],
+        zamanCizelgesi: [
+          { saat: "08:00", aciklama: "İzmit Merkez & 08:20 Umuttepe Kampüs Kalkış" },
+          { saat: "09:15", aciklama: "Maşukiye Mola & Ekipman Hazırlığı" },
+          { saat: "10:15", aciklama: "Kartepe Zirve Varış, Kayak & Kızak Aktivitesi" },
+          { saat: "13:00", aciklama: "Sucuk-Ekmek Öğle Yemeği & Zirve Manzarası" },
+          { saat: "17:30", aciklama: "Dönüş Yolculuğu (18:30 İzmit Varış)" }
+        ]
+      },
+      masukiye: {
+        baslik: "Maşukiye & Ormanya Doğal Yaşam Parkı Turu",
+        fiyat: "1.150 ₺",
+        zorluk: "Kolay Seviye",
+        sure: "Günübirlik • 08:30 - 18:30",
+        havaKisa: "8°C • Parçalı Bulutlu",
+        hava: {
+          sicaklik: "8°C (Hissedilen 7°C)",
+          rakimRuzgar: "210 m • 9 km/sa D",
+          yolDurumu: "Asfalt yol açık, patikalar nemli",
+          giyimNotu: "Rahat yürüyüş ayakkabısı, katmanlı giyim ve hafif yağmurluk/rüzgarlık idealdir."
+        },
+        resim: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+        aciklama: "Avrupa'nın en büyük doğal yaşam alanlarından Ormanya, meşhur Hobbit Evleri, Cam Teras ve Maşukiye şelalelerini kapsayan huzur dolu doğa rotası.",
+        ozellikler: [
+          "08:30 İzmit kalkış ve Maşukiye dere kenarında serpme köy kahvaltısı (Ücrete dahil)",
+          "Ormanya Doğal Yaşam Parkı ve Hobbit Evleri fotoğraf turu",
+          "Kartepe Cam Teras ziyareti ve panaromik körfez manzarası",
+          "İsteğe bağlı ATV Safari ve Zipline etkinlikleri",
+          "Profesyonel kokartlı rehberlik ve seyahat sigortası dahil"
+        ],
+        zamanCizelgesi: [
+          { saat: "08:30", aciklama: "İzmit Merkez Kalkış" },
+          { saat: "09:15", aciklama: "Maşukiye Dere Kenarında Serpme Köy Kahvaltısı" },
+          { saat: "11:30", aciklama: "Ormanya Doğal Yaşam Parkı & Hobbit Evleri Gezisi" },
+          { saat: "14:30", aciklama: "Cam Teras & Serbest Zaman / ATV Opsiyonu" },
+          { saat: "17:30", aciklama: "Dönüş Hareketi (18:30 İzmit Varış)" }
+        ]
+      },
+      kerpe: {
+        baslik: "Kerpe, Kefken & Pembe Kayalar Turu",
+        fiyat: "1.250 ₺",
+        zorluk: "Kolay Seviye",
+        sure: "Günübirlik • 09:00 - 19:00",
+        havaKisa: "10°C • Hafif Sahil Esintisi",
+        hava: {
+          sicaklik: "10°C (Hissedilen 9°C)",
+          rakimRuzgar: "15 m • 16 km/sa KD",
+          yolDurumu: "Sahil güzergahı açık, kayalıklar ıslak olabilir",
+          giyimNotu: "Kaymaz tabanlı spor ayakkabı, sahil rüzgarına karşı polar/ceket ve fotoğraf makinesi önerilir."
+        },
+        resim: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        aciklama: "Kandıra'nın Karadeniz kıyısındaki saklı cennetleri Kerpe Kartal Kayaları, Pembe Kayalar ve Mavi Bayraklı Cebeci sahilini keşfedin.",
+        ozellikler: [
+          "09:00 İzmit Merkez kalkış ve Kandıra üzerinden Kerpe'ye varış",
+          "Kartal Kayaları ve Miço Koyu tekne gezisi",
+          "Antik dönemden beri taş ocaklarıyla ünlü Pembe Kayalar'da gün batımı yürüyüşü",
+          "Kefken limanında taze balık menüsü (Öğle yemeği dahil)",
+          "18:30 İzmit merkeze dönüş"
+        ],
+        zamanCizelgesi: [
+          { saat: "09:00", aciklama: "İzmit Merkez Hareket & Kandıra Güzergahı" },
+          { saat: "10:30", aciklama: "Kerpe Kartal Kayaları & Sahil Yürüyüşü" },
+          { saat: "13:00", aciklama: "Kefken Limanı'nda Balık Öğle Yemeği" },
+          { saat: "15:30", aciklama: "Pembe Kayalar Fotoğraf & Gün Batımı Molası" },
+          { saat: "18:30", aciklama: "Dönüş Yolculuğu (19:00 İzmit Varış)" }
+        ]
+      },
+      yuvacik: {
+        baslik: "Yuvacık Barajı & Aytepe Trekking Rotası",
+        fiyat: "950 ₺",
+        zorluk: "Orta Seviye (8 km)",
+        sure: "Günübirlik • 08:30 - 18:00",
+        havaKisa: "6°C • Serin & Ormanlık",
+        hava: {
+          sicaklik: "6°C (Hissedilen 4°C)",
+          rakimRuzgar: "540 m • 11 km/sa K",
+          yolDurumu: "Yayla yolu açık, yürüyüş parkuru doğal zemin",
+          giyimNotu: "Bilek destekli trekking ayakkabısı, su matarası, sırt çantası ve termal üst tavsiye edilir."
+        },
+        resim: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+        aciklama: "Başiskele'nin eşsiz yaylalarında temiz hava, ahşap köprüler ve şelaleler eşliğinde 8 kilometrelik keyifli doğa yürüyüşü.",
+        ozellikler: [
+          "08:30 İzmit kalkış ve Yuvacık Barajı seyir terası fotoğraf molası",
+          "Aytepe - Beşkayalar Tabiat Parkı rehberli yürüyüş parkuru",
+          "Dere kenarında alabalık veya köfte menülü öğle yemeği dahil",
+          "Yürüyüş batonları ve ilk yardım destek ekibi"
+        ],
+        zamanCizelgesi: [
+          { saat: "08:30", aciklama: "İzmit Merkez Kalkış" },
+          { saat: "09:15", aciklama: "Yuvacık Barajı Seyir Terası Mola" },
+          { saat: "10:00", aciklama: "Aytepe - Beşkayalar 8 km Doğa Yürüyüşü" },
+          { saat: "13:30", aciklama: "Dere Kenarı Öğle Yemeği & Dinlenme" },
+          { saat: "17:00", aciklama: "Dönüş Yolculuğu (18:00 İzmit Varış)" }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const secilen = params.get("tur") || "kartepe";
+    const veri = turlar[secilen] || turlar.kartepe;
+
+    document.getElementById("turBaslik").innerText = veri.baslik;
+    document.getElementById("turFiyat").innerText = veri.fiyat;
+    document.getElementById("turResim").src = veri.resim;
+    document.getElementById("turAciklama").innerText = veri.aciklama;
+    document.getElementById("turZorlukRozet").innerHTML = `<i class="bi bi-activity me-1"></i>${veri.zorluk}`;
+    document.getElementById("turSureRozet").innerHTML = `<i class="bi bi-clock me-1"></i>${veri.sure}`;
+    document.getElementById("turHavaRozet").innerHTML = `<i class="bi bi-cloud-sun me-1"></i>${veri.havaKisa}`;
+
+    document.getElementById("havaSicaklik").innerText = veri.hava.sicaklik;
+    document.getElementById("havaRakimRuzgar").innerText = veri.hava.rakimRuzgar;
+    document.getElementById("havaYolDurumu").innerText = veri.hava.yolDurumu;
+    document.getElementById("havaGiyimNotu").innerText = veri.hava.giyimNotu;
+
+    const liste = document.getElementById("turOzellikler");
+    veri.ozellikler.forEach(item => {
+      const li = document.createElement("li");
+      li.className = "list-group-item";
+      li.innerHTML = `<i class="bi bi-check-circle-fill text-success me-2"></i>${item}`;
+      liste.appendChild(li);
+    });
+
+    const zamanKutusu = document.getElementById("turZamanCizelgesi");
+    veri.zamanCizelgesi.forEach(adim => {
+      const div = document.createElement("div");
+      div.className = "timeline-item";
+      div.innerHTML = `<span class="badge bg-warning text-dark me-2">${adim.saat}</span><span class="small fw-semibold">${adim.aciklama}</span>`;
+      zamanKutusu.appendChild(div);
+    });
+
+    const bazFiyat = parseInt(veri.fiyat.replace(/\D/g, ""), 10);
+
+    function formatTL(tutar) {
+      return tutar.toLocaleString("tr-TR") + " ₺";
+    }
+
+    function fiyatHesapla() {
+      const kisi = parseInt(document.getElementById("kisiSayisi").value, 10);
+      const ogrenciMi = document.getElementById("kouOgrenciCheck").checked;
+
+      const birimFiyat = ogrenciMi ? Math.round(bazFiyat * 0.75) : bazFiyat;
+      const indirimsizToplam = bazFiyat * kisi;
+      const genelToplam = birimFiyat * kisi;
+      const kazanc = indirimsizToplam - genelToplam;
+
+      document.getElementById("turFiyat").innerText = formatTL(birimFiyat);
+      document.getElementById("ozetBirimFiyat").innerText = formatTL(birimFiyat);
+      document.getElementById("ozetToplamTutar").innerText = formatTL(genelToplam);
+
+      const eskiFiyatEl = document.getElementById("eskiFiyat");
+      const ogrenciNotEl = document.getElementById("ogrenciNot");
+      const indirimSatiriEl = document.getElementById("indirimSatiri");
+
+      if (ogrenciMi) {
+        eskiFiyatEl.innerText = formatTL(bazFiyat);
+        eskiFiyatEl.classList.remove("d-none");
+        ogrenciNotEl.classList.remove("d-none");
+        indirimSatiriEl.classList.remove("d-none");
+        document.getElementById("ozetIndirim").innerText = "-" + formatTL(kazanc);
+      } else {
+        eskiFiyatEl.classList.add("d-none");
+        ogrenciNotEl.classList.add("d-none");
+        indirimSatiriEl.classList.add("d-none");
+      }
+    }
+
+    function rezervasyonGonder(e) {
+      e.preventDefault();
+      const STORAGE_BILETLER = "gorgez_biletler_v1";
+      const yolcu = document.getElementById("yolcuAd").value.trim();
+      const tarih = document.getElementById("turTarih").value;
+      const kisi = parseInt(document.getElementById("kisiSayisi").value, 10);
+      const kalkis = document.getElementById("binisNoktasi").value;
+      const toplam = document.getElementById("ozetToplamTutar").innerText;
+      const ogrenciMi = document.getElementById("kouOgrenciCheck").checked;
+      const pnr = "GRZ-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      let mevcutBiletler = [];
+      try {
+        const kayit = localStorage.getItem(STORAGE_BILETLER);
+        mevcutBiletler = kayit ? JSON.parse(kayit) : [];
+        if (!Array.isArray(mevcutBiletler)) {
+          mevcutBiletler = [];
+        }
+      } catch (err) {
+        mevcutBiletler = [];
+      }
+
+      mevcutBiletler.unshift({
+        pnr: pnr,
+        turAdi: veri.baslik,
+        tarih: tarih,
+        kalkis: kalkis,
+        yolcu: yolcu,
+        kisi: kisi,
+        tutar: toplam,
+        ogrenci: ogrenciMi,
+        durum: "aktif"
+      });
+
+      localStorage.setItem(STORAGE_BILETLER, JSON.stringify(mevcutBiletler));
+
+      alert("Biletiniz başarıyla oluşturuldu!\nPNR Kodunuz: " + pnr + "\nŞimdi Biletlerim sayfasına yönlendiriliyorsunuz.");
+      window.location.href = "biletlerim.html";
+    }
+
+    fiyatHesapla();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

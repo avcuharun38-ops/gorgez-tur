@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Görgez Tur | Kocaeli'nin Keşif Rehberi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SABİT HEADER (ÜST MENÜ) -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-compass me-2 text-warning"></i>Görgez<span>Tur</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a></li>
+          
+<!-- Alt Menülü: Turlarımız (Ürünlerimiz) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Turlarımız</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="turlar.html#doga">Doğa & Yayla Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#kis">Kartepe Kış & Kayak Turları</a></li>
+              <li><a class="dropdown-item" href="turlar.html#deniz">Kandıra & Karadeniz Sahil Turları</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold" href="turlar.html">Tüm Turları Gör</a></li>
+            </ul>
+          </li>
+          
+<!-- Alt Menülü: Birimlerimiz -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Birimlerimiz</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="birimlerimiz.html#rehberlik">Profesyonel Rehberlik Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#ulasim">VIP Ulaşım & Transfer Birimi</a></li>
+              <li><a class="dropdown-item" href="birimlerimiz.html#konaklama">Konaklama & Organizasyon Birimi</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item"><a class="nav-link" href="istatistikler.html">Sayılarla Biz</a></li>
+          <li class="nav-item"><a class="nav-link" href="biletlerim.html"><i class="bi bi-ticket-perforated me-1"></i>Biletlerim</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent btn-sm text-white" href="admin.html"><i class="bi bi-gear-fill me-1"></i>Admin Paneli</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- OTOMATİK DEĞİŞEN VE TIKLANABİLİR SLIDER (EN AZ 3 ÜRÜN/TUR) -->
+  <div id="heroSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <a href="tur-detay.html?tur=kartepe" class="text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Kartepe Kayak Turu">
+          <div class="carousel-caption">
+            <span class="badge bg-warning text-dark mb-2 px-3 py-2">Kış Sezonu Favorisi</span>
+            <h1>Kartepe Zirve & Kayak Turu</h1>
+            <p class="lead">Samanlı Dağları'nın zirvesinde kar keyfi, teleferik deneyimi ve sucuk ekmek ziyafeti.</p>
+            <span class="btn btn-accent mt-2">Tur Detayını İncele <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <a href="tur-detay.html?tur=masukiye" class="text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Maşukiye Ormanya Turu">
+          <div class="carousel-caption">
+            <span class="badge bg-success mb-2 px-3 py-2">Hafta Sonu Kaçamağı</span>
+            <h1>Maşukiye & Ormanya Doğa Turu</h1>
+            <p class="lead">Şelale kenarında serpme köy kahvaltısı, Hobbit evleri ve ATV safari heyecanı.</p>
+            <span class="btn btn-accent mt-2">Tur Detayını İncele <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <a href="tur-detay.html?tur=kerpe" class="text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Kerpe Kefken Sahil Turu">
+          <div class="carousel-caption">
+            <span class="badge bg-info text-dark mb-2 px-3 py-2">Mavi Bayraklı Koylar</span>
+            <h1>Kerpe, Kefken & Pembe Kayalar</h1>
+            <p class="lead">Karadeniz'in sakin koylarında tekne turu, gün batımı ve eşsiz doğa yürüyüşü.</p>
+            <span class="btn btn-accent mt-2">Tur Detayını İncele <i class="bi bi-arrow-right ms-1"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- POPÜLER TURLARIMIZ -->
+  <section class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2>Popüler Kocaeli Turlarımız</h2>
+        <p class="text-muted mt-2">Profesyonel rehberlerimiz eşliğinde şehrimizin saklı cennetlerini keşfedin.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.450 ₺</span>
+            <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kartepe">
+            <div class="card-body">
+              <small class="text-warning fw-bold"><i class="bi bi-clock me-1"></i>Günübirlik</small>
+              <h5 class="card-title mt-1 fw-bold">Kartepe Zirve & Kayak Turu</h5>
+              <p class="card-text text-muted small">İzmit merkez kalkışlı, ekipman kiralama indirimli ve öğle yemeği dahil kış rotası.</p>
+              <a href="tur-detay.html?tur=kartepe" class="btn btn-outline-dark btn-sm w-100">Detayları Gör</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.150 ₺</span>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Maşukiye">
+            <div class="card-body">
+              <small class="text-success fw-bold"><i class="bi bi-clock me-1"></i>Günübirlik</small>
+              <h5 class="card-title mt-1 fw-bold">Maşukiye & Ormanya Turu</h5>
+              <p class="card-text text-muted small">Doğal yaşam parkı, Cam Teras ve Maşukiye şelaleleri eşliğinde huzur dolu bir gün.</p>
+              <a href="tur-detay.html?tur=masukiye" class="btn btn-outline-dark btn-sm w-100">Detayları Gör</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card tour-card position-relative">
+            <span class="price-badge">1.250 ₺</span>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kerpe">
+            <div class="card-body">
+              <small class="text-info fw-bold"><i class="bi bi-clock me-1"></i>Günübirlik</small>
+              <h5 class="card-title mt-1 fw-bold">Kerpe & Pembe Kayalar Turu</h5>
+              <p class="card-text text-muted small">Kandıra'nın eşsiz jeolojik oluşumları, Cebeci sahili ve tekne gezisi dahil rota.</p>
+              <a href="tur-detay.html?tur=kerpe" class="btn btn-outline-dark btn-sm w-100">Detayları Gör</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUYURULAR VE KAMPANYALAR (EN AZ 5 DUYURU + MODAL + DAHA FAZLA BUTONU) -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Duyurular & Fırsatlar</h2>
+        <p class="text-muted mt-2">Güncel kampanyalarımız ve tur duyurularımız için kartlara tıklayabilirsiniz.</p>
+      </div>
+      
+      <div class="row g-3">
+        <!-- Duyuru 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card announcement-card p-3" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#duyuruModal1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-danger">Kampanya</span>
+              <small class="text-muted">05 Aralık 2026</small>
+            </div>
+            <h6 class="fw-bold">KOÜ Öğrencilerine Özel %25 Kış İndirimi!</h6>
+            <p class="small text-muted mb-2">Öğrenci kimliğini gösteren tüm Kocaeli Üniversitesi öğrencilerine Kartepe turlarında geçerli dev indirim.</p>
+            <span class="text-primary small fw-semibold">Detayları Oku →</span>
+          </div>
+        </div>
+        
+        <!-- Duyuru 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card announcement-card p-3" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#duyuruModal2">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary">Yeni Rota</span>
+              <small class="text-muted">01 Aralık 2026</small>
+            </div>
+            <h6 class="fw-bold">Yuvacık Barajı & Aytepe Doğa Yürüyüşü Başladı</h6>
+            <p class="small text-muted mb-2">Her Pazar sabahı İzmit merkezden hareket eden yeni trekking rotamız satışa açıldı.</p>
+            <span class="text-primary small fw-semibold">Detayları Oku →</span>
+          </div>
+        </div>
+        
+        <!-- Duyuru 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card announcement-card p-3" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#duyuruModal3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-success">Bilgilendirme</span>
+              <small class="text-muted">24 Kasım 2026</small>
+            </div>
+            <h6 class="fw-bold">2026-2027 Kış Sezonu Tur Kataloğumuz Yayında</h6>
+            <p class="small text-muted mb-2">Güncel fiyat listesi, kalkış saatleri ve grup rezervasyon şartlarımızı inceleyebilirsiniz.</p>
+            <span class="text-primary small fw-semibold">Detayları Oku →</span>
+          </div>
+        </div>
+        
+        <!-- Duyuru 4 -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card announcement-card p-3" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#duyuruModal4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">Grup Fırsatı</span>
+              <small class="text-muted">15 Kasım 2026</small>
+            </div>
+            <h6 class="fw-bold">10 Kişilik Arkadaş Gruplarına 1 Kişi Ücretsiz!</h6>
+            <p class="small text-muted mb-2">Toplu rezervasyonlarda geçerli erken kayıt avantajımız devam ediyor.</p>
+            <span class="text-primary small fw-semibold">Detayları Oku →</span>
+          </div>
+        </div>
+        
+        <!-- Duyuru 5 -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card announcement-card p-3" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#duyuruModal5">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-info text-dark">Hizmet</span>
+              <small class="text-muted">08 Kasım 2026</small>
+            </div>
+            <h6 class="fw-bold">Umuttepe Kampüs Önü Ücretsiz Servis Kalkış Noktası Eklendi</h6>
+            <p class="small text-muted mb-2">Artık tüm hafta sonu turlarımıza Umuttepe B Kapısı önünden de katılım sağlayabilirsiniz.</p>
+            <span class="text-primary small fw-semibold">Detayları Oku →</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- DAHA FAZLA BUTONU -->
+      <div class="text-center mt-4">
+        <a href="duyurular.html" class="btn btn-accent">Daha Fazla Duyuru Görüntüle <i class="bi bi-list-ul ms-1"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PENCERELERİ (5 DUYURU İÇİN AYRI AÇILIR PENCERELER) -->
+  <div class="modal fade" id="duyuruModal1" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">KOÜ Öğrencilerine Özel %25 Kış İndirimi!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Yayın Tarihi: 05 Aralık 2026</p>
+          <p>Görgez Tur olarak Kocaeli Üniversitesi öğrencilerinin yanındayız! Aralık ve Ocak ayları boyunca düzenlenecek tüm Kartepe ve Maşukiye turlarında öğrenci kimlik kartını ibraz eden misafirlerimize %25 anında indirim uygulanmaktadır.</p>
+          <div class="alert alert-light border small"><i class="bi bi-file-earmark-pdf text-danger me-2"></i>Ek Dosya: <strong><a href="belge-goruntule.html?belge=kampanya" target="_blank" class="btn btn-outline-danger btn-sm w-100 text-start">
+  <i class="bi bi-file-earmark-pdf-fill me-2"></i>Ek Dosyayı Aç: <strong>KOU_Ogrenci_Kampanya_Kosullari.pdf</strong>
+</a></strong></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+          <a href="iletisim.html" class="btn btn-accent btn-sm">Hemen Başvur</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="duyuruModal2" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Yuvacık Barajı & Aytepe Doğa Yürüyüşü Başladı</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Yayın Tarihi: 01 Aralık 2026</p>
+          <p>Doğayla iç içe bir Pazar günü geçirmek isteyenler için Yuvacık Barajı seyir terası ve Aytepe parkurunu kapsayan 8 km'lik rehberli doğa yürüyüşü turlarımız başlamıştır. Tur ücretine sabah kahvaltısı ve gidiş-dönüş ulaşım dahildir.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="duyuruModal3" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">2026-2027 Kış Sezonu Tur Kataloğumuz Yayında</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Yayın Tarihi: 24 Kasım 2026</p>
+          <p>Yeni sezon tüm günübirlik ve konaklamalı Kocaeli & Marmara bölge turlarımızın tarih, fiyat ve güzergah detayları güncellenmiştir. Kurumsal ve okul gezileri için özel teklif alabilirsiniz.</p>
+          <div class="alert alert-light border small"><i class="bi bi-file-earmark-word text-primary me-2"></i>Ek Dosya: <strong><a href="belge-goruntule.html?belge=katalog" target="_blank" class="btn btn-outline-primary btn-sm w-100 text-start">
+  <i class="bi bi-file-earmark-word-fill me-2"></i>Ek Dosyayı Aç: <strong>Gorgez_Tur_2026_Katalog.docx</strong>
+</a></strong></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="duyuruModal4" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">10 Kişilik Arkadaş Gruplarına 1 Kişi Ücretsiz!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Yayın Tarihi: 15 Kasım 2026</p>
+          <p>Arkadaş grubunuzla birlikte tek seferde yapacağınız 10 kişilik rezervasyonlarda 10. katılımcının tur ücreti Görgez Tur tarafından karşılanmaktadır.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="duyuruModal5" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Umuttepe Kampüs Önü Ücretsiz Servis Kalkış Noktası Eklendi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Yayın Tarihi: 08 Kasım 2026</p>
+          <p>Öğrencilerimizin ulaşımını kolaylaştırmak amacıyla İzmit Merkez (Perşembe Pazarı) kalkış noktamıza ek olarak Umuttepe Yerleşkesi B Kapısı önünden saat 08:00'de ücretsiz servis kalkışı eklenmiştir.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SABİT FOOTER (ALT BİLGİ) -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="bi bi-compass me-2 text-warning"></i>Görgez Tur</h5>
+          <p class="small">Kocaeli'nin eşsiz doğasını, yaylalarını ve sahillerini profesyonel rehberlik ve güvenli ulaşım ayrıcalığıyla keşfetmeniz için çalışıyoruz.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <h5>Hızlı Erişim</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li class="mb-2"><a href="misyon-vizyon.html">Misyon & Vizyon</a></li>
+            <li class="mb-2"><a href="turlar.html">Tüm Turlarımız</a></li>
+            <li class="mb-2"><a href="biletlerim.html">Biletlerim & Geçmiş Ziyaretler</a></li>
+            <li class="mb-2"><a href="istatistikler.html">Sayılarla Görgez Tur</a></li>
+            <li class="mb-2"><a href="iletisim.html">İletişim & Şikayet/Öneri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5>İletişim Bilgileri</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Ömerağa Mah. Cumhuriyet Cad. No:42 İzmit / Kocaeli</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-warning me-2"></i>0 (262) 321 41 41</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>info@gorgeztur.com.tr</li>
+            <li class="mb-2"><i class="bi bi-globe text-warning me-2"></i>www.gorgeztur.com.tr</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+        <p class="mb-0">© 2026 Görgez Turizm Seyahat Acentası. Tüm Hakları Saklıdır.</p>
+        <p class="mb-0 text-warning">Tasarım & Geliştirme: Harun Avcu (241307073) - KOÜ BSM</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
